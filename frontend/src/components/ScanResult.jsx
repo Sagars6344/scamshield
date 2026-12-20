@@ -27,6 +27,11 @@ export default function ScanResult({ result, onReset }) {
       <RiskGauge score={result.score} verdict={result.verdict} />
       <h2 className="result-title">{VERDICT_TITLE[result.verdict]}</h2>
       <p className="result-text">{result.explanation}</p>
+      {result.mlProbability != null && (
+        <p className="ml-chip">
+        <Icon name="bolt" size={14} /> ML model confidence: {Math.round(result.mlProbability * 100)}% scam
+        </p>
+      )}
 
       <h3>Warning signs found ({result.flags.length})</h3>
       {result.flags.length === 0 ? (

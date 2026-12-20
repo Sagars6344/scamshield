@@ -37,8 +37,8 @@ function makeScanHandler(type) {
       const mlProbability = type === 'job' ? await getMlProbability(text) : null;
       const score =
         mlProbability === null
-          ? ruleScore
-          : Math.round(ruleScore * 0.5 + mlProbability * 100 * 0.5);
+        ? ruleScore
+        : Math.max(ruleScore, Math.round(ruleScore * 0.5 + mlProbability * 100 * 0.5));
 
       const verdict = verdictFromScore(score);
       const explanation = await explain({ type, text, verdict, score, flags });
